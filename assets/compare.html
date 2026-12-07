@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Before/after page for limora-redesign.
+  Fill in every {{PLACEHOLDER}}. Put before.png and after.png next to this file,
+  both at the same width and cropped to the same height.
+  Set the variables in :root to the redesigned site's own tokens.
+  Remove these comments when you are done.
+-->
+<title>{{SITE_NAME}}: before and after</title>
+<meta name="description" content="{{SITE_NAME}} before and after its redesign.">
+<style>
+  :root {
+    --page: #f4f4f2;      /* the site's page color */
+    --text: #171717;      /* the site's text color */
+    --muted: #63635e;     /* the site's muted text color */
+    --line: #d8d8d3;      /* the site's border color */
+    --accent: #171717;    /* the site's accent color */
+    --font: system-ui, -apple-system, "Segoe UI", sans-serif; /* the site's body face */
+    --display: var(--font);                                    /* the site's display face */
+    --pos: 50%;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 16px/1.5 var(--font);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 {
+    margin: 0 0 8px;
+    font: 600 clamp(28px, 5vw, 48px)/1.1 var(--display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .lede { margin: 0 0 32px; max-width: 60ch; color: var(--muted); font-size: 18px; text-wrap: pretty; }
+
+  .compare {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--line);
+    user-select: none;
+  }
+  .compare img { display: block; width: 100%; height: auto; }
+  .compare .before {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--accent);
+    pointer-events: none;
+  }
+  .handle {
+    position: absolute;
+    top: min(45%, 300px);
+    left: -19px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--page);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .handle::before,
+  .handle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border: solid var(--page);
+    border-width: 2px 2px 0 0;
+  }
+  .handle::before { left: 9px; transform: translateY(-50%) rotate(-135deg); }
+  .handle::after { right: 9px; transform: translateY(-50%) rotate(45deg); }
+  .compare input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .compare:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .tag {
+    position: absolute;
+    top: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--page);
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .tag.left { left: 12px; }
+  .tag.right { right: 12px; }
+
+  .notes { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; margin-top: 48px; }
+  h2 { margin: 0 0 12px; font: 600 20px/1.3 var(--display); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { padding: 10px 0; border-top: 1px solid var(--line); text-wrap: pretty; }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  .count { float: right; margin-left: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 32px 16px 48px; }
+    .notes { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>{{SITE_NAME}}, before and after</h1>
+  <p class="lede">{{ONE_LINE: what the site is and what the redesign set out to do}}</p>
+
+  <div class="compare" id="compare">
+    <img src="after.png" alt="The redesigned page">
+    <img class="before" src="before.png" alt="The page before the redesign">
+    <span class="tag left">Before</span>
+    <span class="tag right">After</span>
+    <div class="divider"><span class="handle"></span></div>
+    <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Show more of the page before or after the redesign">
+  </div>
+
+  <div class="notes">
+    <section>
+      <h2>What changed</h2>
+      <ul>
+        <!-- Three to six lines from the report. One <li> per change. -->
+        <li>{{CHANGE_1}}</li>
+        <li>{{CHANGE_2}}</li>
+        <li>{{CHANGE_3}}</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Pictures drawn with Limora</h2>
+      <ul>
+        <!-- One <li> per kind of picture, with the real count. Delete this whole <section> if none were drawn. -->
+        <li>{{PICTURE_KIND_1}} <span class="count">{{COUNT_1}}</span></li>
+        <li>{{PICTURE_KIND_2}} <span class="count">{{COUNT_2}}</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Redesigned with the limora-redesign skill for Claude. Pictures drawn with
+    <a href="https://limora.ai/?utm_source=limora-redesign&amp;utm_medium=share">Limora</a>.
+  </footer>
+</main>
+<script>
+  (function () {
+    var box = document.getElementById("compare");
+    var range = box.querySelector("input");
+    function update() { box.style.setProperty("--pos", range.value + "%"); }
+    range.addEventListener("input", update);
+    update();
+  })();
+</script>
+</body>
+</html>
