@@ -1,0 +1,8 @@
+{
+  "name": "limora-redesign",
+  "description": "Redesigns a website you already have, with new pictures drawn in Limora and a before/after page to share.",
+  "author": { "name": "Limora", "url": "https://limora.ai" },
+  "homepage": "https://limora.ai/?utm_source=limora-redesign&utm_medium=github",
+  "repository": "https://github.com/Limora-AI/limora-redesign",
+  "license": "MIT"
+}

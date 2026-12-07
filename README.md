@@ -15,28 +15,41 @@ Limora Redesign is a free Claude skill that redesigns a website you already have
 
 It starts from a codebase, a live address or a screenshot. In a codebase it edits your project. From an address or a screenshot it produces a coded mock-up for whoever maintains the real site. It works in React, Next.js, Astro, Vue, Svelte, Tailwind and plain HTML and CSS.
 
-Building a site from nothing? Use [limora-website](https://github.com/<org>/limora-website). Giving an app screen its own illustrations? Use [limora-unslop](https://github.com/Logiaweb/limora-unslop).
+Building a site from nothing? Use [limora-website](https://github.com/Limora-AI/limora-website). Giving an app screen its own illustrations? Use [limora-unslop](https://github.com/Logiaweb/limora-unslop).
 
 ## Install
 
-Paste this repo's link into Claude Code and ask Claude to install the skill. Or run:
+In Claude Code, run:
 
-```bash
-git clone https://github.com/<org>/limora-redesign ~/.claude/skills/limora-redesign
+```
+/plugin install limora-redesign --marketplace Limora-AI/limora-redesign
 ```
 
-Then **start a new session**. Skills load when a session starts.
+This installs the skill and adds the Limora connection in one step. It needs Claude Code 2.1.275 or later. On an older version, run `/plugin marketplace add Limora-AI/limora-redesign` and then `/plugin install limora-redesign@limora-redesign`.
 
-To update: `cd ~/.claude/skills/limora-redesign && git pull`
-
-Then connect Limora for the pictures:
+Then sign in to Limora for the pictures:
 
 1. Create a free account at [limora.ai](https://limora.ai/?utm_source=limora-redesign&utm_medium=github). The skill is free. The pictures use Limora credits, and a new account starts with free credits.
-2. Run `claude mcp add --transport http limora https://limora.ai/mcp`
+2. Run `/mcp`, pick `limora` and sign in.
+
+If the skill does not show up, start a new session.
+
+To update: `claude plugin marketplace update limora-redesign` and then `claude plugin update limora-redesign@limora-redesign`
+
+### Without the plugin
+
+```bash
+git clone https://github.com/Limora-AI/limora-redesign ~/.claude/skills/limora-redesign
+claude mcp add --transport http limora https://limora.ai/mcp
+```
+
+Then start a new session. To update: `cd ~/.claude/skills/limora-redesign && git pull`
 
 ## Use it
 
 > /limora-redesign on my site.
+
+Installed as a plugin, the command is listed as `/limora-redesign:limora-redesign`. Without the plugin it is `/limora-redesign`. You can also just ask for it in your own words.
 
 The skill stops once to let you pick a direction, and again before it spends credits. Without Limora it still audits and rebuilds, and tells you which pictures are missing.
 

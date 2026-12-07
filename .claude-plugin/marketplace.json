@@ -1,0 +1,11 @@
+{
+  "name": "limora-redesign",
+  "owner": { "name": "Limora", "url": "https://limora.ai" },
+  "plugins": [
+    {
+      "name": "limora-redesign",
+      "source": "./",
+      "description": "Redesigns a website you already have, with new pictures drawn in Limora and a before/after page to share."
+    }
+  ]
+}
