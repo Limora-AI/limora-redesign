@@ -24,7 +24,7 @@ A finding is something that hurts this site: it is generic, it is inconsistent, 
 - One line each: **what** it is, **where** it sits (section and file or selector), and the **fix** in a few words.
 - Mark each finding as *default* (borrowed or generic), *inconsistent*, *broken* or *off-job*.
 - Then list what is good and stays. A redesign that cannot name what already works will destroy it.
-- Then the image slots (see `limora-images.md`): every picture on the page with a verdict: **keep** (it shows something real), **replace** (stock, generic, a gradient or a placeholder), **add** (a place where a picture would do a job that nothing does now), or **needs the user's material** (people, product, proof).
+- Then the image slots (see `limora-images.md` section 1): every picture on the page with a verdict: **keep** (it shows something real), **replace** (stock, generic, a gradient or a placeholder), **add** (a place where a picture would do a job that nothing does now), or **needs the user's material** (people, product, proof). Say in one line which kind of picture this page gets: scenes, or objects and icons beside the photos it keeps.
 
 ## 2. Type
 
@@ -76,6 +76,8 @@ A finding is something that hurts this site: it is generic, it is inconsistent, 
 - Icons from the default library, with clichéd metaphors or mixed stroke weights; emoji used as icons.
 - Image areas filled with a placeholder, a grey box or a colored block.
 - Pictures in mixed styles (a 3D render beside a line drawing beside a photo) with no system.
+- A drawn or generated picture where a visitor expects the real thing (the food, the room, the product, the people).
+- A weak photo of something real. The verdict is keep and frame better, or needs the user's material. Never replace.
 - Oversized files, missing `width` and `height`, missing or meaningless alt text.
 - One large file served to every screen; a picture whose subject is cut off or shrunk to a strip at 390 px; a headline that sits on the picture and cannot be read on a phone.
 - No favicon, no social sharing image.
@@ -98,6 +100,14 @@ A finding is something that hurts this site: it is generic, it is inconsistent, 
 - Proof far from the claim it supports, or proof that looks invented: round numbers, generic names, placeholder logos. Never fix this by inventing better proof. Flag it and ask the user for the real thing.
 - Placeholder text left in place.
 
+How the text is laid out is a finding even when no word may change (`design-craft.md` section 7, "Text that already exists"):
+
+- A wall of text: one paragraph of more than about 60 words, or one that covers several topics.
+- Facts buried in prose: opening hours, address, phone, prices.
+- The same fact twice on one screen.
+- Headings, tiles or pictures that name a topic and have no text, while the sentences about that topic stand somewhere else.
+- The sentence that says what this is sits in the middle of a paragraph.
+
 ## 9. Code and accessibility
 
 - Everything is a `div`; no landmarks; headings out of order or several `h1`.
@@ -118,8 +128,8 @@ Largest visible gain for the least risk first. Check the rendered page after eac
 2. **Type:** faces, scale, weights, line length.
 3. **Color and surfaces:** palette, one accent, gradients and stray shadows out.
 4. **Picture slots:** every slot that gets a new picture becomes a labelled placeholder (`limora-images.md` section 2), borrowed icons out. The pictures themselves are drawn and placed after the user's go on the rebuilt page.
-5. **Layout:** container, spacing rhythm, alignment, the sections whose pattern changes.
+5. **Text and layout:** arrange the text at the level the user chose and write `limora/copy.md`. Then container, spacing rhythm, alignment, the sections whose pattern changes or that are new.
 6. **Components and states:** buttons, navigation, cards, hover, pressed, focus, loading, empty, error.
 7. **Motion:** remove the scattered effects, add the one moment that earns its place.
-8. **Copy:** only where the user agreed to changes; otherwise list suggestions in the report.
+8. **Copy:** new wording only where the user agreed to it; otherwise list suggestions in the report.
 9. **Finish:** meta tags, favicon, social image, alt texts, the 390 px check.

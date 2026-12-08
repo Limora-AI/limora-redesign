@@ -25,10 +25,10 @@ Without Limora you still get the page, and a list of the pictures that are missi
 
 1. **Looks at the real page,** at desktop and phone width, and writes down what is true about the site and stays: the offer, the content, the structure, the brand.
 2. **Audits it:** the 10 to 15 things that make it look generic, inconsistent or broken, each with its place and its fix, plus every picture slot.
-3. **Stops and asks.** You choose a refresh or a full redesign and pick one of two or three directions. Nothing is paid for yet.
+3. **Stops and asks.** You choose a refresh or a full redesign, pick one of two or three directions, and say what may happen to your text: stay where it is, be rearranged into clearer sections without a word changed, or be shortened. Nothing is paid for yet.
 4. **Rebuilds in place,** in small steps: tokens, type, color, layout, states, motion. Every place for a new picture, graphic or icon row is a numbered placeholder that says what will go there.
 5. **Stops and asks again.** You look at the rebuilt page and get the image plan with its cost in credits, one line per placeholder. You can still change anything. Then you say go.
-6. **Draws the pictures with Limora:** hero, section pictures, icons, social image, and a new logo as a vector file if you ask for one. The first two are shown for approval before the rest. Each picture is saved into your project folder, put in its place on the page and listed with its link in Limora.
+6. **Draws the pictures with Limora:** hero, section pictures, icons, social image, and a new logo as a vector file if you ask for one. A site that keeps its real photos gets drawn objects and icons beside them, never a drawn stand-in for a photo. The first two are shown for approval before the rest. Each picture is saved into your project folder, put in its place on the page and listed with its link in Limora.
 7. **Offers a before/after page:** a slider, what changed, the pictures made with Limora, the colors and the typefaces on one page that you can open, host or post.
 
 It starts from a codebase, a live address or a screenshot. In a codebase it edits your project. From an address or a screenshot it produces a static HTML and CSS version of the page for whoever maintains the real site. It works in React, Next.js, Astro, Vue, Svelte, Tailwind and plain HTML and CSS.
