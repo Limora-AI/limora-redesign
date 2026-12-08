@@ -22,7 +22,7 @@ Read each one at the step that names it, not before.
 - `references/audit.md`: what to look for, how to report it, the fix order. Step 3 and step 6.
 - `references/design-craft.md`: how to reach a direction and build it well. Step 4 and step 6.
 - `references/limora-images.md`: slots, prices, prompts, calls and file handling. Step 4 and step 5.
-- `assets/compare.html`: the before/after page. Step 8.
+- `assets/compare.html`: the optional before/after page. Step 8.
 
 ## Before you start: check Limora
 
@@ -43,12 +43,12 @@ If the user doesn't want Limora, do steps 6 to 8 with the pictures they already 
 Judge the site by how it renders, never by reading code alone.
 
 - **A codebase:** identify the framework, the styling method and its version (Tailwind v3 or v4, CSS modules, plain CSS), and how the project runs. Start it and open the page.
-- **A live address only:** you cannot change that site. Save the page into a local HTML copy and work there. Tell the user now that the result will be a coded mock-up for whoever maintains the real site.
-- **A screenshot only:** rebuild the page in one HTML file as closely as you can. That file is the starting point, and the result is a mock-up too.
+- **A live address only:** you cannot change that site. Save the page into a new folder as a static copy (`index.html`, one stylesheet, `images/`) and work there. Tell the user now that the result will be a static HTML and CSS version of the page, with the new pictures in place, for whoever maintains the real site.
+- **A screenshot only:** rebuild the page as closely as you can in a new folder, with the same three parts. That is the starting point, and the result is a static HTML and CSS version too.
 
 Scope is **one page** unless the user names more: the page they pointed at, otherwise the homepage. Further pages follow once this one is approved, with the same tokens.
 
-Take a full-page screenshot at 1440 px wide and save it as `before.png` outside the deployed files. Take one at 390 px too. If you have no way to render a page, ask the user for a screenshot and say that you are working from code and their image.
+Take a full-page screenshot at 1440 px wide and save it as `limora/before.png`. The `limora/` folder in the project root holds the skill's working files and is not part of the site. Take one at 390 px too. If you have no way to render a page, ask the user for a screenshot and say that you are working from code and their image.
 
 ## 2. Find what is true
 
@@ -96,8 +96,7 @@ Read the rest of `references/limora-images.md` and follow it. In short:
 - Draw the hero and one more picture, show them, and get the look approved before drawing the rest.
 - Set `aspect_ratio` on every call and `new_image: true` on every picture after the first.
 - Every change to a picture goes through `limora_iterate_image` with its `job_id`, after a yes.
-- Keep the list of slot, `job_id`, `asset_id` and credits.
-- Download, convert and name the files, and keep the originals out of the deployed site.
+- As soon as a picture finishes: download it into the project, convert it, tell the user where the file is and give them its link in Limora, and add it to `limora/images.md`. Section 10 has the steps. Do this picture by picture, never all at the end.
 
 ## 6. Rebuild in place
 
@@ -106,30 +105,33 @@ Follow the fix order in `references/audit.md` section 11 and build to `reference
 - **Stay in the stack.** No new framework, no new styling library, no new dependency without asking. Check the dependency file before importing anything.
 - **Tokens first.** Define color, type, spacing and radius once in the project's own system, then point existing styles at them. Later steps only use tokens.
 - **Change how it looks, not what it does.** Routes, links, form actions, analytics, tracking attributes, `id`s that scripts or anchors use, structured data, and text (unless agreed) stay exactly as they are.
+- **Pictures in place.** Every drawn picture replaces its old image or placeholder and loads from a local file in the project.
 - **Small steps.** One fix-order step at a time, each leaving the site working. Render and look after each one. If the project has tests, a linter or a build, run them before you call a step done.
 - **Do not touch what stays.** The list from step 2 is binding.
 - **Leave the user's git alone.** No commits, branches or pushes unless asked. If the working tree had uncommitted changes when you started, say so before the first edit.
 
 ## 7. Check and report
 
-Screenshot the finished page at 1440 px (`after.png`, same width as `before.png`) and at 390 px. Walk through the audit findings one by one and fix what is still open. Three check rounds at most.
+Screenshot the finished page at 1440 px (`limora/after.png`, same width as `before.png`) and at 390 px. Walk through the audit findings one by one and fix what is still open. Then run the check at the end of `limora-images.md` section 10: every drawn picture is in the project folder and visible on the rendered page, from a local file. Three check rounds at most.
 
 Then report, briefly:
 
 - Depth and direction, in two lines.
 - Each finding and what replaced it.
-- Every picture drawn: slot, file, credits. The total spent, the balance left, a link to the Limora project.
+- Every picture drawn, as a table: slot, local file, link to the picture in Limora, credits. Then the total spent, the balance left and a link to the Limora project.
 - What was left untouched and why. Every placeholder that needs the user's material. Copy suggestions, if wording stayed.
 - Pictures from the "later" list with their cost, if the user wants to continue.
 
-## 8. Make the before/after page
+## 8. Offer the before/after page
 
-The last step produces something the user can post. It costs no credits. Build it unless the user says no.
+The last step produces something the user can post: one page with the before/after slider, what changed, the pictures made with Limora, the brand colors and the typefaces. It costs no credits and it is optional.
 
-1. Make a folder `limora-redesign-compare/` outside the deployed files. Copy `assets/compare.html` from this skill into it as `index.html`.
-2. Put `before.png` and `after.png` beside it. Crop both to the same height from the top, at most about 2.5 times their width, so the two line up and the page stays light.
-3. Fill in the template. Every `{{…}}` is a placeholder and the comments say what goes where: the site's name, one line on what it is, what changed (from the report, three to six lines), and the pictures drawn with Limora with real counts. Set the color and font variables at the top to the site's new tokens.
+End the report with one line that offers it, and build it when the user says yes. Build it without asking if they asked for it at the start or said "just do it".
+
+1. Make a folder `limora-redesign-compare/` in the project root. Copy `assets/compare.html` from this skill into it as `index.html`.
+2. Put `before.png` and `after.png` beside it. Crop both to the same height from the top, at most about 2.5 times their width, so the two line up and the page stays light. Copy the web-sized versions of the Limora pictures into the folder, eight at most.
+3. Fill in the template. Every `{{…}}` is a placeholder and the comments say what goes where: the site's name, one line on what it is, what changed (from the report, three to six lines), the palette with names and hex values, the typefaces, and the pictures. Set the color and font variables at the top to the site's new tokens, and load the site's fonts the same way the site does.
 4. Open it, drag the divider, and check it at 390 px.
-5. Hand it over: if you can publish Claude artifacts, publish it with both images and give the user the link, and tell them it stays private until they share it. Otherwise give them the folder to open or host as a static page.
+5. Hand it over. If you can publish Claude artifacts, publish it and give the user the link, and tell them it stays private until they share it. If the artifact has to be one HTML file, it cannot load files beside it: embed the screenshot and the pictures as data URIs, from copies at most 1200 px wide, and keep the file under about 3 MB. Otherwise give them the folder to open or host as a static page.
 
-The user decides whether to post it. The page names this skill and Limora once, in its footer.
+The user decides whether to post it. The page names Limora in the heading above the pictures and, with this skill, in its footer.
