@@ -1,6 +1,6 @@
 ---
 name: limora-redesign
-description: Redesigns a website the user already has. Audits the rendered page, agrees a direction and an image plan, draws the pictures with Limora (hero, section pictures, icons, social image) and rebuilds the page in its existing stack while content, features and URLs stay as they are. Ends with a before/after page to share. Use it when someone wants to redesign, refresh, modernise, upgrade or polish an existing site or landing page, says it looks dated, cheap, generic, templated or AI-made, or wants better pictures on their site. Starts from a codebase, a live address or a screenshot and works in React, Next.js, Astro, Vue, Svelte, Tailwind or plain HTML and CSS. For a site that does not exist yet use limora-website. For giving an app screen or dashboard its own illustrations use limora-unslop.
+description: Redesigns a website the user already has. Audits the rendered page, agrees a direction and an image plan, draws the pictures with Limora (hero, section pictures, icons, social image), can redesign the logo as a vector file when asked, and rebuilds the page in its existing stack while content, features and URLs stay as they are. Rebuilds first with every picture slot marked, and draws the pictures after the user has seen the page and said go. Ends with a before/after page to share. Use it when someone wants to redesign, refresh, modernise, upgrade or polish an existing site or landing page, says it looks dated, cheap, generic, templated or AI-made, or wants better pictures on their site. Starts from a codebase, a live address or a screenshot and works in React, Next.js, Astro, Vue, Svelte, Tailwind or plain HTML and CSS. For a site that does not exist yet use limora-website. For giving an app screen or dashboard its own illustrations use limora-unslop.
 license: MIT
 metadata:
   author: Limora
@@ -13,30 +13,33 @@ Most sites that need a redesign are not wrong. The offer is real, the content to
 
 This skill separates the two. It finds what is true about the site and keeps it, finds what is default and replaces it with choices made for this subject, and has Limora draw the pictures the site never had.
 
+The order is fixed: the page is rebuilt first, with every slot for a new picture marked. The user sees the real page, its colors and its type, and says go. Only then are the pictures drawn.
+
 The rule behind everything: **keep what is true, replace what is default.** Content, offer, working structure, URLs, features and real brand assets are true. Anything that would look the same on a neighbour's site is default.
 
 ## Files in this skill
 
 Read each one at the step that names it, not before.
 
-- `references/audit.md`: what to look for, how to report it, the fix order. Step 3 and step 6.
-- `references/design-craft.md`: how to reach a direction and build it well. Step 4 and step 6.
-- `references/limora-images.md`: slots, prices, prompts, calls and file handling. Step 4 and step 5.
-- `assets/compare.html`: the optional before/after page. Step 8.
+- `references/audit.md`: what to look for, how to report it, the fix order. Step 3 and step 5.
+- `references/design-craft.md`: how to reach a direction and build it well. Step 4 and step 5.
+- `references/limora-images.md`: slots, prices, prompts, calls and file handling. Steps 5, 6 and 7.
+- `references/logo.md`: offering, briefing, drawing and placing a logo. Only when a logo or a logo redesign is on the table: steps 6 and 7.
+- `assets/compare.html`: the optional before/after page. Step 9.
 
 ## Before you start: check Limora
 
 Call `limora_whoami`.
 
 - **Connected:** note `credits.total` and the plan, and carry on.
-- **Not connected:** do steps 1 to 4 anyway (they are free), then show this message before step 5 and wait:
+- **Not connected:** do steps 1 to 6 anyway (they are free, and the user ends up with the rebuilt page and its picture slots), then show this message before step 7 and wait:
 
 > The next step draws your site's pictures with Limora, an AI image tool for designers.
 > 1. Create a free account: https://limora.ai/?utm_source=limora-redesign&utm_medium=skill New accounts start with free credits.
-> 2. Connect it. In Claude Code, run `/mcp`, pick `limora` and sign in. If `limora` is not in the list, run `claude mcp add --transport http limora https://limora.ai/mcp` first. In Claude.ai or Claude Desktop, add a custom connector with the URL `https://limora.ai/mcp`.
+> 2. Connect it. In Claude Code, run `/mcp`, pick `limora` and sign in. If `limora` is not in the list, run `claude mcp add --transport http limora https://limora.ai/mcp` first. In Claude.ai or Claude Desktop, add a custom connector with the URL `https://limora.ai/mcp`. In any other agent, add an MCP server with that URL in its settings.
 > 3. Tell me when it's done and I'll carry on.
 
-If the user doesn't want Limora, do steps 6 to 8 with the pictures they already have, leave the remaining slots as quiet placeholders, and say plainly in the report which pictures are missing.
+If the user doesn't want Limora, finish with the pictures they already have, leave the remaining slots as quiet placeholders without labels, and say plainly in the report which pictures are missing.
 
 ## 1. Get the site in front of you
 
@@ -64,9 +67,9 @@ Read `references/audit.md` and audit the rendered page with it. Report in its fo
 
 If Limora is connected and the site is live, you may offer `limora_scan_site` with `purpose: "own"` and `max_pages: 1` for Limora's own verdict on each image. It costs 1 credit per page, so it is a line in the plan, never a silent call.
 
-## 4. Agree depth, direction and image plan (stop and wait)
+## 4. Agree depth and direction (stop and wait)
 
-Read `references/design-craft.md` and the first three sections of `references/limora-images.md`.
+Read `references/design-craft.md`.
 
 **Depth.** Offer two and recommend one:
 - **Refresh:** same brand, same layout. New type system, cleaned colors, spacing, states and pictures. Right when the brand is established or the structure works.
@@ -82,35 +85,51 @@ Read `references/design-craft.md` and the first three sections of `references/li
 
 Before you show them, run the review from `design-craft.md` section 4 and replace whatever came out generic.
 
-**Image plan.** A table built from the audit's slots as described in `limora-images.md` section 3: slot, what it shows, shape, settings, credits. Then the total, the balance and what is left. If the balance doesn't cover the list, split it into now and later.
-
 **Copy.** Ask whether wording may change. The default is no: text stays, and copy findings go into the report as suggestions.
 
-Ask the user to pick depth and direction, confirm the image plan and answer the copy question, with the question tool if you have one. Do not spend credits or edit files before the answer. If the user said "just do it" at the start, choose the direction you recommend, keep the image plan inside the balance, and say what you chose.
+Ask the user to pick depth and direction and answer the copy question, with the question tool if you have one. This stop costs nothing and nothing is drawn yet. Do not edit files before the answer. If the user said "just do it" at the start, choose the direction you recommend and say what you chose.
 
-## 5. Draw with Limora
+## 5. Rebuild in place, with every picture slot marked
 
-Read the rest of `references/limora-images.md` and follow it. In short:
-
-- Settle the project first and pass `project_id` on every call. Update the brand kit to the agreed direction, asking first if the project already existed.
-- Draw the hero and one more picture, show them, and get the look approved before drawing the rest.
-- Set `aspect_ratio` on every call and `new_image: true` on every picture after the first.
-- Every change to a picture goes through `limora_iterate_image` with its `job_id`, after a yes.
-- As soon as a picture finishes: download it into the project, convert it, tell the user where the file is and give them its link in Limora, and add it to `limora/images.md`. Section 10 has the steps. Do this picture by picture, never all at the end.
-
-## 6. Rebuild in place
-
-Follow the fix order in `references/audit.md` section 11 and build to `references/design-craft.md`.
+Follow the fix order in `references/audit.md` section 11 and build to `references/design-craft.md`. Read sections 1 and 2 of `references/limora-images.md` first: they say how a slot looks before its picture exists.
 
 - **Stay in the stack.** No new framework, no new styling library, no new dependency without asking. Check the dependency file before importing anything.
 - **Tokens first.** Define color, type, spacing and radius once in the project's own system, then point existing styles at them. Later steps only use tokens.
 - **Change how it looks, not what it does.** Routes, links, form actions, analytics, tracking attributes, `id`s that scripts or anchors use, structured data, and text (unless agreed) stay exactly as they are.
-- **Pictures in place.** Every drawn picture replaces its old image or placeholder and loads from a local file in the project.
+- **Mark the slots.** A picture with the verdict keep stays where it is. Every slot with the verdict replace or add becomes a numbered, labelled placeholder in its final shape and size, on a wide screen and on a phone, as `limora-images.md` section 2 describes. The old image files stay in the project.
 - **Small steps.** One fix-order step at a time, each leaving the site working. Render and look after each one. If the project has tests, a linter or a build, run them before you call a step done.
-- **Do not touch what stays.** The list from step 2 is binding.
+- **Do not touch what stays.** The list from step 2 is binding. The logo stays in place for now.
 - **Leave the user's git alone.** No commits, branches or pushes unless asked. If the working tree had uncommitted changes when you started, say so before the first edit.
 
-## 7. Check and report
+## 6. Show the page and the image plan (stop and wait)
+
+Read `references/limora-images.md` section 3.
+
+Look at the page yourself first, at 1440 px and at 390 px, and fix what is off. Then hand it over:
+
+- **The page.** Tell the user how to open it and what they are looking at: the rebuilt page with its colors and type, and a numbered placeholder wherever a new picture, graphic or icon row will go. If you can show a screenshot, show one.
+- **The image plan.** The table from `limora-images.md` section 3, one line per numbered slot on the page: number, what it shows, shape on a wide screen and on a phone, settings, credits. A portrait version of the hero for phones is an optional line, offered only when the wide one cannot survive the crop. Then the total, the balance and what is left. If the balance doesn't cover the list, split it into now and later.
+- **The logo.** It stays unless the user asks for a new one, the site has none, or the audit showed that it fails on the page. In those cases read `references/logo.md` sections 1 to 3. Fill in the four answers from the site, ask what must survive from the old logo, and add the logo to the plan as its own line with its price. Ask only for what you could not fill in.
+
+Ask for the go, with the question tool if you have one. The user can change the page, the colors or a slot before anything is paid for; make those changes and show the page again. Do not spend credits before the go. The confirmed plan is the budget.
+
+If the user said "just do it" at the start, keep the plan inside the balance, say what you chose and carry on.
+
+## 7. Draw with Limora and place each picture
+
+Read the rest of `references/limora-images.md` and follow it. In short:
+
+- Settle the project first and pass `project_id` on every call. Update the brand kit to the page's new tokens, asking first if the project already existed.
+- Draw the hero and one more picture, put them into the page, show them, and get the look approved before drawing the rest.
+- Set `aspect_ratio` on every call and `new_image: true` on every picture after the first.
+- As soon as a picture finishes: download it into the project, convert it, replace its placeholder on the page, tell the user where the file is and give them its link in Limora, and add it to `limora/images.md`. Section 10 has the steps. Do this picture by picture, never all at the end.
+- Every change to a picture goes through `limora_iterate_image` with its `job_id`, after a yes.
+- If the plan has a logo: draw it as `references/logo.md` sections 4 to 6 describe, check the spelling, and show it for a yes before it replaces anything. Then place it as section 7 says. The old file stays in the project until the user says it can go.
+- Finish what depends on the pictures: the favicon and the social image.
+
+A slot that was not drawn loses its label. The page is not finished until every drawn picture is in it and no label is left.
+
+## 8. Check and report
 
 Screenshot the finished page at 1440 px (`limora/after.png`, same width as `before.png`) and at 390 px. Walk through the audit findings one by one and fix what is still open. Then run the check at the end of `limora-images.md` section 10: every drawn picture is in the project folder and visible on the rendered page, from a local file. Three check rounds at most.
 
@@ -122,7 +141,7 @@ Then report, briefly:
 - What was left untouched and why. Every placeholder that needs the user's material. Copy suggestions, if wording stayed.
 - Pictures from the "later" list with their cost, if the user wants to continue.
 
-## 8. Offer the before/after page
+## 9. Offer the before/after page
 
 The last step produces something the user can post: one page with the before/after slider, what changed, the pictures made with Limora, the brand colors and the typefaces. It costs no credits and it is optional.
 

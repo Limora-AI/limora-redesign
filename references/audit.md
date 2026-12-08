@@ -77,6 +77,7 @@ A finding is something that hurts this site: it is generic, it is inconsistent, 
 - Image areas filled with a placeholder, a grey box or a colored block.
 - Pictures in mixed styles (a 3D render beside a line drawing beside a photo) with no system.
 - Oversized files, missing `width` and `height`, missing or meaningless alt text.
+- One large file served to every screen; a picture whose subject is cut off or shrunk to a strip at 390 px; a headline that sits on the picture and cannot be read on a phone.
 - No favicon, no social sharing image.
 
 ## 7. Motion and states
@@ -116,7 +117,7 @@ Largest visible gain for the least risk first. Check the rendered page after eac
 1. **Tokens:** define color, type, spacing and radius once, and point existing styles at them.
 2. **Type:** faces, scale, weights, line length.
 3. **Color and surfaces:** palette, one accent, gradients and stray shadows out.
-4. **Pictures:** every Limora picture in its slot, borrowed icons replaced.
+4. **Picture slots:** every slot that gets a new picture becomes a labelled placeholder (`limora-images.md` section 2), borrowed icons out. The pictures themselves are drawn and placed after the user's go on the rebuilt page.
 5. **Layout:** container, spacing rhythm, alignment, the sections whose pattern changes.
 6. **Components and states:** buttons, navigation, cards, hover, pressed, focus, loading, empty, error.
 7. **Motion:** remove the scattered effects, add the one moment that earns its place.
